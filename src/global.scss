@@ -1,0 +1,205 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+/* ═══ PALETA PREMIUM DOCLY (Royal Slate & Glowing Indigo) ═══ */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --ion-font-family: 'Inter', sans-serif;
+  --title-font-family: 'Outfit', sans-serif;
+
+  /* Custom palette colors */
+  --docly-primary: #4F46E5;
+  --docly-primary-dark: #3730A3;
+  --docly-primary-light: #EEF2FF;
+  --docly-background: #F8FAFC;
+  --docly-surface: #FFFFFF;
+  --docly-on-surface: #0F172A;
+  --docly-on-surface-variant: #475569;
+  --docly-outline: #94A3B8;
+  --docly-outline-light: #E2E8F0;
+
+  /* Status Colors */
+  --docly-success: #10B981;
+  --docly-success-light: #D1FAE5;
+  --docly-success-text: #065F46;
+
+  --docly-warn: #F59E0B;
+  --docly-warn-light: #FEF3C7;
+  --docly-warn-text: #92400E;
+
+  --docly-error: #EF4444;
+  --docly-error-light: #FEE2E2;
+  --docly-error-text: #991B1B;
+
+  --docly-orange: #F97316;
+  --docly-orange-light: #FFFFEDD5;
+
+  /* Gradients */
+  --docly-premium-gradient: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+  --docly-accent-gradient: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  --docly-glass-gradient: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 100%);
+
+  /* Ionic Overrides */
+  --ion-color-primary: #4F46E5;
+  --ion-color-primary-rgb: 79,70,229;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255,255,255;
+  --ion-color-primary-shade: #463ec7;
+  --ion-color-primary-tint: #6158e8;
+
+  --ion-background-color: #F8FAFC;
+  --ion-text-color: #0F172A;
+}
+
+/* Custom premium styles and helpers */
+body {
+  font-family: var(--ion-font-family);
+  background-color: var(--docly-background);
+}
+
+.title-premium {
+  font-family: var(--title-font-family);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* Premium Card */
+.wow-card {
+  background: var(--docly-surface);
+  border: 1px solid var(--docly-outline-light);
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03), 0 1px 2px rgba(15, 23, 42, 0.02);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+
+  &.clickable:active {
+    transform: scale(0.96);
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.02);
+  }
+}
+
+/* Bento grid */
+.bento-resumen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 20px;
+}
+
+/* Pulsing Logo Animation */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4);
+  }
+  70% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 15px rgba(79, 70, 229, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+  }
+}
+
+.pulse-logo {
+  animation: pulse 3s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scanning Sweep Animation */
+@keyframes sweep {
+  0% {
+    top: 0%;
+  }
+  100% {
+    top: calc(100% - 6px);
+  }
+}
+
+.sweeper-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, transparent 0%, var(--docly-orange) 50%, transparent 100%);
+  animation: sweep 1.8s infinite ease-in-out alternate;
+}
+
+/* Springy interactions */
+.springy-btn {
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Glass panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Flexbox utilities missing in default Ionic styles */
+.ion-display-flex {
+  display: flex !important;
+}
+
+.ion-flex-direction-column {
+  flex-direction: column !important;
+}
+
+.ion-width-100, .w-full {
+  width: 100% !important;
+}
+
+/* Safe area (notch) support for headers and toolbars across all pages */
+.simple-toolbar {
+  height: calc(64px + env(safe-area-inset-top, 0px)) !important;
+  padding-top: env(safe-area-inset-top, 0px) !important;
+}
+
+.top-nav {
+  padding-top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+}
+
+
+
+

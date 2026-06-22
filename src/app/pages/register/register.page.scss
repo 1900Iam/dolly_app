@@ -1,0 +1,175 @@
+.register-wrapper {
+  height: 100%;
+  min-height: 90vh;
+  padding: 10px 10px;
+}
+
+.top-nav {
+  margin-top: 10px;
+
+  .back-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--docly-primary);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    &:active {
+      background: var(--docly-primary-light);
+    }
+  }
+}
+
+.crest-container {
+  margin: 10px 0;
+
+  .shield-crest {
+    width: 70px;
+    height: 70px;
+    border-radius: 20px;
+    background: var(--docly-premium-gradient);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.2);
+
+    .crest-icon {
+      font-size: 38px;
+      color: #ffffff;
+    }
+  }
+
+  .app-title {
+    font-size: 28px;
+    color: var(--docly-primary);
+    margin-top: 10px;
+    margin-bottom: 2px;
+  }
+
+  .app-subtitle {
+    font-size: 13px;
+    color: var(--docly-on-surface-variant);
+    margin: 0;
+  }
+}
+
+.register-card {
+  padding: 20px 18px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+
+  .input-label {
+    font-size: 13px;
+    color: var(--docly-on-surface);
+    font-weight: 600;
+    margin-bottom: 6px;
+    padding-left: 2px;
+  }
+
+  .input-field-wrapper {
+    background: var(--docly-surface);
+    border: 1px solid var(--docly-outline-light);
+    border-radius: 14px;
+    height: 50px;
+    padding: 0 14px;
+    transition: border-color 0.2s ease;
+
+    &:focus-within {
+      border-color: var(--docly-primary);
+      background: var(--docly-background);
+    }
+
+    .input-icon {
+      font-size: 20px;
+      color: var(--docly-primary);
+      margin-right: 10px;
+    }
+
+    .custom-input {
+      border: none;
+      outline: none;
+      background: transparent;
+      height: 100%;
+      width: 100%;
+      font-size: 14px;
+      color: var(--docly-on-surface);
+
+      &::placeholder {
+        color: var(--docly-outline);
+      }
+    }
+  }
+}
+
+.error-banner {
+  background: var(--docly-error-light);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 10px;
+  padding: 10px;
+
+  .error-icon {
+    font-size: 16px;
+    color: var(--docly-error);
+  }
+
+  .error-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--docly-error-text);
+  }
+}
+
+.btn-primary-gradient {
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: var(--docly-premium-gradient);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+}
+
+.login-redirect {
+  font-size: 14px;
+  
+  .redirect-txt {
+    color: var(--docly-on-surface-variant);
+  }
+
+  .redirect-action {
+    color: var(--docly-primary);
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+.local-security-badge {
+  background: var(--docly-success-light);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 20px;
+  padding: 8px 14px;
+  align-self: center;
+
+  .sec-icon {
+    font-size: 15px;
+    color: var(--docly-success-text);
+  }
+
+  .sec-text {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--docly-success-text);
+    letter-spacing: 0.5px;
+  }
+}

@@ -1,0 +1,127 @@
+<ion-content class="ion-padding" [fullscreen]="true" style="--background: var(--docly-background);">
+  
+  <!-- Navigation Header Toolbar -->
+  <div class="top-nav ion-display-flex ion-align-items-center ion-margin-bottom">
+    <button class="back-btn springy-btn" (click)="volver()">
+      <ion-icon name="arrow-back"></ion-icon>
+    </button>
+    <span class="toolbar-title title-premium ion-margin-start">Bóveda & Seguridad</span>
+  </div>
+
+  <div class="ion-padding-bottom">
+    
+    <!-- Glowing audit status shield banner -->
+    <div class="shield-banner-card ion-position-relative wow-card ion-padding">
+      <div class="banner-content" style="max-width: 70%;">
+        <h2 class="banner-title title-premium">Estado: Blindado</h2>
+        <p class="banner-desc ion-margin-top">Tus documentos están protegidos y organizados localmente.</p>
+      </div>
+      <ion-icon name="shield-half" class="banner-background-icon ion-position-absolute"></ion-icon>
+    </div>
+
+    <!-- Biometrics Toggles Card -->
+    <div class="section-title">MÉTODOS DE AUTENTICACIÓN</div>
+    <div class="wow-card toggles-card ion-margin-top ion-padding">
+      <div class="toggles-list">
+        
+        <!-- Fingerprint -->
+        <div class="toggle-item ion-display-flex ion-align-items-center ion-justify-content-between ion-padding-vertical">
+          <div class="ion-display-flex ion-align-items-center" style="max-width: 80%;">
+            <div class="icon-circle ion-display-flex ion-align-items-center ion-justify-content-center">
+              <ion-icon name="finger-print" class="tg-icon"></ion-icon>
+            </div>
+            <div class="toggle-texts ion-margin-start">
+              <h4 class="tg-title">Autenticación por huella</h4>
+              <p class="tg-desc">Usa el lector biométrico para ingresar rápido.</p>
+            </div>
+          </div>
+          <ion-toggle color="primary" [(ngModel)]="huellaActiva" (ngModelChange)="toggleHuella()"></ion-toggle>
+        </div>
+
+        <div class="sep-line"></div>
+
+        <!-- PIN -->
+        <div class="toggle-item ion-display-flex ion-align-items-center ion-justify-content-between ion-padding-vertical">
+          <div class="ion-display-flex ion-align-items-center" style="max-width: 80%;">
+            <div class="icon-circle ion-display-flex ion-align-items-center ion-justify-content-center">
+              <ion-icon name="keypad" class="tg-icon"></ion-icon>
+            </div>
+            <div class="toggle-texts ion-margin-start">
+              <h4 class="tg-title">Código PIN de seguridad</h4>
+              <p class="tg-desc">Solicitar PIN de 4 dígitos al iniciar la app.</p>
+            </div>
+          </div>
+          <ion-toggle color="primary" [(ngModel)]="pinActivo" (ngModelChange)="togglePin()"></ion-toggle>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Backup Tools Card -->
+    <div class="section-title">HERRAMIENTAS DE RESPALDO</div>
+    <div class="wow-card tools-card ion-margin-top">
+      <div class="tools-list">
+        
+        <!-- Copia de seguridad -->
+        <div class="tool-item ion-display-flex ion-align-items-center springy-btn ion-padding" (click)="realizarCopiaSeguridad()">
+          <div class="tool-icon-circle ion-display-flex ion-align-items-center ion-justify-content-center">
+            <ion-icon name="cloud-upload" class="tl-icon"></ion-icon>
+          </div>
+          <div class="tool-texts ion-margin-start">
+            <h4 class="tl-title">Copia de seguridad</h4>
+            <p class="tl-desc">Crea un respaldo cifrado de la bóveda local.</p>
+          </div>
+          <ion-icon name="chevron-forward" class="tl-chevron"></ion-icon>
+        </div>
+
+        <div class="sep-line"></div>
+
+        <!-- Exportar ZIP -->
+        <div class="tool-item ion-display-flex ion-align-items-center springy-btn ion-padding" (click)="exportarDocumentos()">
+          <div class="tool-icon-circle ion-display-flex ion-align-items-center ion-justify-content-center">
+            <ion-icon name="download" class="tl-icon"></ion-icon>
+          </div>
+          <div class="tool-texts ion-margin-start">
+            <h4 class="tl-title">Exportar documentos</h4>
+            <p class="tl-desc">Genera un contenedor ZIP con contraseña.</p>
+          </div>
+          <ion-icon name="chevron-forward" class="tl-chevron"></ion-icon>
+        </div>
+
+        <div class="sep-line"></div>
+
+        <!-- Politicas -->
+        <div class="tool-item ion-display-flex ion-align-items-center springy-btn ion-padding" (click)="mostrarPoliticaPrivacidad()">
+          <div class="tool-icon-circle ion-display-flex ion-align-items-center ion-justify-content-center">
+            <ion-icon name="document-lock" class="tl-icon"></ion-icon>
+          </div>
+          <div class="tool-texts ion-margin-start">
+            <h4 class="tl-title">Política de privacidad</h4>
+            <p class="tl-desc">Consulta los términos de privacidad de Docly.</p>
+          </div>
+          <ion-icon name="chevron-forward" class="tl-chevron"></ion-icon>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Sovereignty statement bottom card -->
+    <div class="wow-card statement-card ion-margin-top ion-padding">
+      <div class="statement-content ion-display-flex ion-align-items-start">
+        <div class="sec-circle ion-display-flex ion-align-items-center ion-justify-content-center">
+          <ion-icon name="shield-checkmark" class="st-sec-icon"></ion-icon>
+        </div>
+        <div class="statement-texts ion-margin-start">
+          <h3 class="st-title">Auditoría de soberanía</h3>
+          <p class="st-desc ion-margin-top">
+            Docly jamás almacena tus claves, huellas dactilares ni contraseñas en servidores remotos. Toda la información biométrica es custodiada localmente por el Keystore nativo de tu sistema móvil.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 100px;"></div>
+
+  </div>
+
+</ion-content>

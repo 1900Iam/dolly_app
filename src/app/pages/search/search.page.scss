@@ -1,0 +1,229 @@
+.simple-toolbar {
+  height: 64px;
+  background: var(--docly-background);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+
+  .shield-crest-small {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--docly-premium-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .logo-crest-icon {
+      font-size: 20px;
+      color: #ffffff;
+    }
+  }
+
+  .app-name {
+    font-size: 24px;
+    color: var(--docly-primary);
+  }
+}
+
+.search-title-banner {
+  .page-title {
+    font-size: 26px;
+    color: var(--docly-primary);
+    margin: 0;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: var(--docly-on-surface-variant);
+    font-weight: 500;
+    margin: 4px 0 0 0;
+  }
+}
+
+.search-wrapper {
+  height: 56px;
+  padding: 0 16px;
+  border-radius: 16px;
+
+  .search-icon {
+    font-size: 22px;
+    color: var(--docly-primary);
+    margin-right: 12px;
+  }
+
+  .custom-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    height: 100%;
+    width: 100%;
+    font-size: 14px;
+    color: var(--docly-on-surface);
+
+    &::placeholder {
+      color: var(--docly-outline);
+    }
+  }
+
+  .clear-btn {
+    border: none;
+    background: transparent;
+    color: var(--docly-on-surface-variant);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.chips-scroll-container {
+  width: 100%;
+  overflow-x: auto;
+  padding-left: 20px;
+  padding-bottom: 5px;
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chips-scroll-wrapper {
+    display: inline-flex;
+    gap: 8px;
+    padding-right: 20px;
+  }
+
+  .cat-chip {
+    white-space: nowrap;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 14px;
+    background: var(--docly-surface);
+    border: 1px solid var(--docly-outline-light);
+    color: var(--docly-on-surface-variant);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.active {
+      background: var(--docly-primary);
+      color: #ffffff;
+      border-color: var(--docly-primary);
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+    }
+  }
+}
+
+.empty-card {
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-top: 24px;
+
+  .empty-icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    background: var(--docly-primary-light);
+    display: inline-flex;
+
+    .emp-icon {
+      font-size: 44px;
+      color: var(--docly-primary);
+    }
+  }
+
+  .empty-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--docly-on-surface);
+    margin: 0;
+  }
+
+  .empty-desc {
+    font-size: 12px;
+    color: var(--docly-on-surface-variant);
+    font-weight: 500;
+    line-height: 18px;
+    margin: 6px 0 0 0;
+  }
+}
+
+.document-item {
+  border-radius: 20px;
+
+  .doc-content {
+    width: 100%;
+  }
+
+  .doc-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--docly-primary-light);
+    flex-shrink: 0;
+
+    .d-icon {
+      font-size: 24px;
+      color: var(--docly-primary);
+    }
+  }
+
+  .doc-texts {
+    flex: 1;
+    overflow: hidden;
+
+    .doc-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--docly-on-surface);
+      margin: 0;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+
+      .star-icon {
+        color: var(--docly-warn);
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+    }
+
+    .doc-meta {
+      font-size: 12px;
+      color: var(--docly-on-surface-variant);
+      font-weight: 500;
+      margin: 2px 0 0 0;
+    }
+
+    .tag-pill-container {
+      display: flex;
+      align-items: center;
+
+      .tag-pill {
+        background: var(--docly-primary-light);
+        color: var(--docly-primary);
+        font-size: 10px;
+        font-weight: 700;
+        border-radius: 8px;
+        padding: 4px 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .type-pill {
+        background: rgba(148, 163, 184, 0.1);
+        color: var(--docly-on-surface-variant);
+        font-size: 10px;
+        font-weight: 700;
+        border-radius: 8px;
+        padding: 4px 8px;
+      }
+    }
+  }
+
+  .chevron-forward-icon {
+    font-size: 22px;
+    color: var(--docly-outline);
+    margin-left: 10px;
+  }
+}

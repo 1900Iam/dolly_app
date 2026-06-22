@@ -1,0 +1,34 @@
+<ion-tabs (ionTabsDidChange)="tabChanged($event)">
+  
+  <ion-tab-bar slot="bottom" class="custom-tab-bar ion-no-border">
+    
+    <ion-tab-button tab="dashboard" class="springy-btn">
+      <ion-icon [name]="selectedTab === 'dashboard' ? 'home' : 'home-outline'"></ion-icon>
+      <ion-label *ngIf="selectedTab === 'dashboard'">Inicio</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="categories" class="springy-btn">
+      <ion-icon [name]="selectedTab === 'categories' ? 'folder' : 'folder-outline'"></ion-icon>
+      <ion-label *ngIf="selectedTab === 'categories'">Categorías</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="search" class="springy-btn">
+      <ion-icon [name]="selectedTab === 'search' ? 'search' : 'search-outline'"></ion-icon>
+      <ion-label *ngIf="selectedTab === 'search'">Buscar</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="profile" class="springy-btn">
+      <ion-icon [name]="selectedTab === 'profile' ? 'person' : 'person-outline'"></ion-icon>
+      <ion-label *ngIf="selectedTab === 'profile'">Perfil</ion-label>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+
+</ion-tabs>
+
+<!-- Floating Action Button for adding documents -->
+<ion-fab vertical="bottom" horizontal="end" slot="fixed" class="custom-fab ion-margin-bottom">
+  <ion-fab-button class="springy-btn" (click)="agregar()">
+    <ion-icon name="add"></ion-icon>
+  </ion-fab-button>
+</ion-fab>

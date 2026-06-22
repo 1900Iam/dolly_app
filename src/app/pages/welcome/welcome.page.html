@@ -1,0 +1,56 @@
+<ion-content class="ion-padding" [fullscreen]="true" style="--background: var(--docly-background);">
+  <div class="welcome-container ion-display-flex ion-flex-direction-column ion-align-items-center ion-justify-content-between">
+    
+    <!-- Top Spacer / App Title Banner -->
+    <div class="top-logo ion-display-flex ion-align-items-center ion-justify-content-center">
+      <div class="logo-box">
+        <ion-icon name="shield-checkmark" class="logo-icon"></ion-icon>
+      </div>
+      <span class="app-name title-premium ion-margin-start">Docly</span>
+    </div>
+
+    <!-- Pulsing Shield Graphic Shield -->
+    <div class="graphic-container ion-position-relative ion-display-flex ion-align-items-center ion-justify-content-center">
+      <!-- Glow Backdrop ring -->
+      <div class="glow-backdrop wow-card ion-display-flex ion-align-items-center ion-justify-content-center">
+        <div class="pulse-ring pulse-logo ion-display-flex ion-align-items-center ion-justify-content-center">
+          <ion-icon name="folder-open" class="shield-main-icon"></ion-icon>
+        </div>
+      </div>
+
+      <!-- Dynamic verification floating badge -->
+      <div class="verified-badge ion-position-absolute wow-card ion-display-flex ion-align-items-center">
+        <ion-icon name="checkmark-circle" class="check-icon"></ion-icon>
+        <span class="verified-text">Verificado</span>
+      </div>
+    </div>
+
+    <!-- Marketing / Copywrite texts -->
+    <div class="text-content ion-text-center">
+      <h1 class="welcome-title title-premium">
+        Tus documentos organizados en un solo lugar
+      </h1>
+      <p class="welcome-subtitle">
+        Guarda, clasifica y encuentra fácilmente tus documentos personales bajo la máxima seguridad digital local.
+      </p>
+    </div>
+
+    <!-- Actions Bento Row -->
+    <div class="actions-container ion-width-100">
+      <button class="btn-primary-gradient springy-btn ion-width-100" (click)="comenzar()">
+        Comenzar <ion-icon name="arrow-forward" class="btn-arrow"></ion-icon>
+      </button>
+
+      <button class="btn-secondary-outline springy-btn ion-width-100 ion-margin-top" (click)="iniciarSesion()">
+        Iniciar sesión
+      </button>
+    </div>
+
+    <!-- Security statement footer -->
+    <div class="security-badge ion-display-flex ion-align-items-center ion-justify-content-center">
+      <ion-icon name="lock-closed" class="lock-icon"></ion-icon>
+      <span class="security-text ion-margin-start">Almacenamiento de extremo a extremo</span>
+    </div>
+
+  </div>
+</ion-content>

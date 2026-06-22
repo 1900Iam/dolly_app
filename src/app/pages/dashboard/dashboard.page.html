@@ -1,0 +1,173 @@
+<ion-content [fullscreen]="true" style="--background: var(--docly-background);">
+  
+  <!-- Premium Header Toolbar -->
+  <div class="premium-header ion-display-flex ion-align-items-center ion-justify-content-between ion-padding-horizontal">
+    <div class="header-logo ion-display-flex ion-align-items-center">
+      <div class="shield-crest-small pulse-logo">
+        <ion-icon name="shield" class="logo-crest-icon"></ion-icon>
+      </div>
+      <span class="app-name title-premium ion-margin-start">Docly</span>
+    </div>
+    <div class="user-avatar-circle ion-display-flex ion-align-items-center ion-justify-content-center">
+      <span>{{ getInicial(usuario.nombre) }}</span>
+    </div>
+  </div>
+
+  <div class="ion-padding-bottom">
+    
+    <!-- Welcome name -->
+    <div class="welcome-banner ion-padding-horizontal ion-margin-top">
+      <h1 class="welcome-text title-premium">Hola, {{ getPrimerNombre(usuario.nombre) }}</h1>
+      <p class="welcome-subtext">Gestiona tu soberanía digital hoy.</p>
+    </div>
+
+    <!-- Search Input -->
+    <div class="search-container ion-padding-horizontal ion-margin-top">
+      <div class="search-wrapper wow-card ion-display-flex ion-align-items-center">
+        <ion-icon name="search" class="search-icon"></ion-icon>
+        <input type="text" placeholder="Buscar documento, factura..." class="custom-input" [(ngModel)]="busqueda" (ngModelChange)="onBuscarChange()" />
+        <button *ngIf="busqueda" class="clear-btn springy-btn" (click)="limpiarBusqueda()">
+          <ion-icon name="close"></ion-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bento Grid (2x2) Summary cards -->
+    <div class="bento-container ion-margin-top">
+      <div class="bento-row">
+        <!-- TOTAL Card -->
+        <div class="wow-card bento-card ion-display-flex" style="border-left: 5px solid var(--docly-primary);">
+          <div class="bento-content ion-padding">
+            <span class="bento-lbl" style="color: var(--docly-primary);">TOTAL</span>
+            <h2 class="bento-val title-premium" style="color: var(--docly-primary);">{{ totalDocs }}</h2>
+            <span class="bento-sub">Archivos bóveda</span>
+          </div>
+        </div>
+        <!-- PERSONALES Card -->
+        <div class="wow-card bento-card ion-display-flex" style="border-left: 5px solid #64748B;">
+          <div class="bento-content ion-padding">
+            <span class="bento-lbl" style="color: #64748B;">PERSONALES</span>
+            <h2 class="bento-val title-premium" style="color: var(--docly-on-surface);">{{ personalesDocs }}</h2>
+            <span class="bento-sub">Documentos ID</span>
+          </div>
+        </div>
+      </div>
+      <div class="bento-row ion-margin-top">
+        <!-- ACADÉMICOS Card -->
+        <div class="wow-card bento-card ion-display-flex" style="border-left: 5px solid var(--docly-primary-dark);">
+          <div class="bento-content ion-padding">
+            <span class="bento-lbl" style="color: var(--docly-primary-dark);">ACADÉMICOS</span>
+            <h2 class="bento-val title-premium" style="color: var(--docly-primary-dark);">{{ academicosDocs }}</h2>
+            <span class="bento-sub">Certificados</span>
+          </div>
+        </div>
+        <!-- VENCERÁN Card -->
+        <div class="wow-card bento-card ion-display-flex" style="border-left: 5px solid var(--docly-warn);">
+          <div class="bento-content ion-padding">
+            <span class="bento-lbl" style="color: var(--docly-warn-text);">VENCERÁN</span>
+            <h2 class="bento-val title-premium" style="color: var(--docly-warn-text);">{{ proximosDocs }}</h2>
+            <span class="bento-sub">Acción requerida</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="section-title ion-padding-horizontal">ACCESOS RÁPIDOS</div>
+    <div class="quick-actions-container ion-padding-horizontal ion-margin-top">
+      <div class="wow-card quick-actions-wrapper ion-padding-vertical">
+        <div class="ion-display-flex ion-justify-content-around">
+          
+          <div class="action-item ion-display-flex ion-flex-direction-column ion-align-items-center springy-btn" (click)="accesoRapido('agregar')">
+            <div class="icon-circle">
+              <ion-icon name="add-circle" class="act-icon"></ion-icon>
+            </div>
+            <span class="act-label">Agregar</span>
+          </div>
+
+          <div class="action-item ion-display-flex ion-flex-direction-column ion-align-items-center springy-btn" (click)="accesoRapido('escanear')">
+            <div class="icon-circle">
+              <ion-icon name="scan" class="act-icon"></ion-icon>
+            </div>
+            <span class="act-label">Escanear</span>
+          </div>
+
+          <div class="action-item ion-display-flex ion-flex-direction-column ion-align-items-center springy-btn" (click)="accesoRapido('categorias')">
+            <div class="icon-circle">
+              <ion-icon name="folder" class="act-icon"></ion-icon>
+            </div>
+            <span class="act-label">Categorías</span>
+          </div>
+
+          <div class="action-item ion-display-flex ion-flex-direction-column ion-align-items-center springy-btn" (click)="accesoRapido('alertas')">
+            <div class="icon-circle ion-position-relative">
+              <ion-icon name="notifications" class="act-icon"></ion-icon>
+              <!-- red dot badge if alerts exist -->
+              <div *ngIf="proximosDocs > 0" class="red-dot ion-position-absolute"></div>
+            </div>
+            <span class="act-label">Alertas</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Critical Alerts -->
+    <div *ngIf="alertasCriticas.length > 0">
+      <div class="section-title ion-padding-horizontal">ALERTAS CRÍTICAS</div>
+      <div class="alerts-list ion-margin-top">
+        <div *ngFor="let d of alertasCriticas" class="wow-card alert-item ion-margin-bottom springy-btn ion-margin-horizontal" (click)="abrirDoc(d)" [style.border-left]="'5px solid ' + getAlertaInfo(d).fg">
+          <div class="alert-content ion-padding ion-display-flex ion-align-items-start">
+            <div class="alert-icon-wrapper ion-display-flex ion-align-items-center ion-justify-content-center" [style.background]="getAlertaInfo(d).bg">
+              <ion-icon [name]="getAlertaInfo(d).icon" [style.color]="getAlertaInfo(d).fg" class="al-icon"></ion-icon>
+            </div>
+            <div class="alert-texts ion-margin-start">
+              <h3 class="alert-title">{{ getAlertaInfo(d).titulo }}</h3>
+              <p class="alert-desc">{{ getAlertaInfo(d).desc }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Documents -->
+    <div class="recent-header ion-display-flex ion-align-items-center ion-justify-content-between ion-padding-horizontal ion-margin-top">
+      <span class="section-title no-pad">DOCUMENTOS RECIENTES</span>
+      <span *ngIf="docs.length > 0" class="see-all-btn" (click)="accesoRapido('buscar')">Ver todos</span>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="recientes.length === 0" class="empty-container ion-padding-horizontal ion-margin-top">
+      <div class="wow-card empty-card ion-padding ion-text-center">
+        <div class="empty-icon-circle ion-display-flex ion-align-items-center ion-justify-content-center ion-margin-bottom">
+          <ion-icon name="folder-open-outline" class="emp-icon"></ion-icon>
+        </div>
+        <h3 class="empty-title">Aún no tienes documentos guardados</h3>
+        <p class="empty-desc">Agrega tu primer documento y empieza a organizar tu información.</p>
+        <button class="btn-primary-gradient springy-btn ion-width-100 ion-margin-top ion-display-flex ion-align-items-center ion-justify-content-center" (click)="accesoRapido('agregar')">
+          <ion-icon name="add" class="ion-margin-end"></ion-icon> Agregar documento
+        </button>
+      </div>
+    </div>
+
+    <!-- Documents List -->
+    <div *ngIf="recientes.length > 0" class="recent-list ion-margin-top ion-padding-horizontal">
+      <div *ngFor="let d of recientes" class="wow-card document-item ion-margin-bottom springy-btn" (click)="abrirDoc(d)">
+        <div class="doc-item-content ion-padding ion-display-flex ion-align-items-center ion-justify-content-between">
+          <div class="ion-display-flex ion-align-items-center" style="max-width: 80%;">
+            <div class="doc-icon-wrapper ion-display-flex ion-align-items-center ion-justify-content-center">
+              <ion-icon [name]="getIconoCategoria(d.categoria)" class="d-icon"></ion-icon>
+            </div>
+            <div class="doc-texts ion-margin-start">
+              <h3 class="doc-name">{{ d.nombre }}</h3>
+              <p class="doc-meta">{{ d.categoria }} • {{ getRelTiempo(d.fechaCreacion) }}</p>
+            </div>
+          </div>
+          <ion-icon name="chevron-forward" class="chevron-forward-icon"></ion-icon>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>

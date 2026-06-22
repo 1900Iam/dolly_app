@@ -1,0 +1,135 @@
+.top-nav {
+  margin-top: 10px;
+
+  .back-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--docly-primary);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    &:active {
+      background: var(--docly-primary-light);
+    }
+  }
+}
+
+.title-banner {
+  .page-title {
+    font-size: 26px;
+    color: var(--docly-on-surface);
+    margin: 0;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: var(--docly-on-surface-variant);
+    font-weight: 500;
+    margin: 4px 0 0 0;
+  }
+}
+
+.empty-card {
+  border-radius: 20px;
+  padding: 32px 24px;
+
+  .empty-icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    background: var(--docly-primary-light);
+    display: inline-flex;
+
+    .emp-icon {
+      font-size: 44px;
+      color: var(--docly-primary);
+    }
+  }
+
+  .empty-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--docly-on-surface);
+    margin: 0;
+  }
+
+  .empty-desc {
+    font-size: 12px;
+    color: var(--docly-on-surface-variant);
+    font-weight: 500;
+    line-height: 18px;
+    margin: 6px 0 0 0;
+  }
+}
+
+.alert-item {
+  border-radius: 20px;
+  overflow: hidden;
+
+  .alert-content {
+    width: 100%;
+  }
+
+  .alert-icon-wrapper {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    .al-icon {
+      font-size: 24px;
+    }
+  }
+
+  .alert-texts {
+    flex: 1;
+
+    .header-row {
+      width: 100%;
+    }
+
+    .alert-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--docly-on-surface);
+      margin: 0;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      max-width: 60%;
+    }
+
+    .cat-pill {
+      background: var(--docly-primary-light);
+      border-radius: 12px;
+      height: 24px;
+      flex-shrink: 0;
+
+      .pill-icon {
+        font-size: 13px;
+        color: var(--docly-primary);
+      }
+
+      .pill-lbl {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--docly-primary);
+        text-transform: uppercase;
+      }
+    }
+
+    .alert-desc {
+      font-size: 12px;
+      color: var(--docly-on-surface-variant);
+      font-weight: 500;
+      line-height: 16px;
+      margin: 6px 0 0 0;
+    }
+  }
+}

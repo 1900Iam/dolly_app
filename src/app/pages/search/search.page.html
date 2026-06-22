@@ -1,0 +1,89 @@
+<ion-content [fullscreen]="true" style="--background: var(--docly-background);">
+  
+  <!-- Header Toolbar -->
+  <div class="simple-toolbar ion-display-flex ion-align-items-center ion-padding-horizontal">
+    <div class="header-logo ion-display-flex ion-align-items-center">
+      <div class="shield-crest-small pulse-logo">
+        <ion-icon name="shield" class="logo-crest-icon"></ion-icon>
+      </div>
+      <span class="app-name title-premium ion-margin-start">Docly</span>
+    </div>
+  </div>
+
+  <div class="ion-padding-bottom">
+    
+    <!-- Title banner -->
+    <div class="search-title-banner ion-padding-horizontal ion-margin-top">
+      <h1 class="page-title title-premium">Búsqueda</h1>
+      <p class="page-subtitle">Bóveda Inteligente Docly</p>
+    </div>
+
+    <!-- Search Input -->
+    <div class="search-container ion-padding-horizontal ion-margin-top">
+      <div class="search-wrapper wow-card ion-display-flex ion-align-items-center">
+        <ion-icon name="search" class="search-icon"></ion-icon>
+        <input type="text" placeholder="Buscar por nombre, nota o etiqueta..." class="custom-input" [(ngModel)]="busqueda" (ngModelChange)="onBuscarChange()" />
+        <button *ngIf="busqueda" class="clear-btn springy-btn" (click)="limpiarBusqueda()">
+          <ion-icon name="close"></ion-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal scroll chips for categories -->
+    <div class="chips-scroll-container ion-margin-top">
+      <div class="chips-scroll-wrapper ion-display-flex">
+        <div *ngFor="let cat of categorias" 
+             class="cat-chip springy-btn ion-display-flex ion-align-items-center ion-justify-content-center"
+             [class.active]="categoriaSeleccionada === cat"
+             (click)="seleccionarCategoria(cat)">
+          {{ cat }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="filtrados.length === 0" class="empty-container ion-padding-horizontal ion-margin-top">
+      <div class="wow-card empty-card ion-padding ion-text-center">
+        <div class="empty-icon-circle ion-display-flex ion-align-items-center ion-justify-content-center ion-margin-bottom">
+          <ion-icon name="search-outline" class="emp-icon"></ion-icon>
+        </div>
+        <h3 class="empty-title">No se encontraron documentos</h3>
+        <p class="empty-desc">Intenta buscando con palabras diferentes o cambia el filtro de categoría.</p>
+      </div>
+    </div>
+
+    <!-- Document List -->
+    <div *ngIf="filtrados.length > 0" class="documents-list ion-padding-horizontal ion-margin-top">
+      <div *ngFor="let d of filtrados" class="wow-card document-item ion-margin-bottom springy-btn" (click)="abrirDoc(d)">
+        <div class="doc-content ion-padding ion-display-flex ion-align-items-center ion-justify-content-between">
+          
+          <div class="ion-display-flex ion-align-items-center" style="max-width: 85%;">
+            <!-- Icon category -->
+            <div class="doc-icon-wrapper ion-display-flex ion-align-items-center ion-justify-content-center">
+              <ion-icon [name]="getIconoCategoria(d.categoria)" class="d-icon"></ion-icon>
+            </div>
+            <!-- Document details -->
+            <div class="doc-texts ion-margin-start">
+              <h3 class="doc-name ion-display-flex ion-align-items-center">
+                {{ d.nombre }}
+                <ion-icon *ngIf="d.importante" name="star" class="star-icon ion-margin-start"></ion-icon>
+              </h3>
+              <p class="doc-meta">{{ d.categoria }} • {{ getRelTiempo(d.fechaCreacion) }}</p>
+              
+              <!-- Tag pill -->
+              <div class="tag-pill-container ion-margin-top">
+                <span class="tag-pill">{{ d.etiqueta }}</span>
+                <span class="type-pill ion-margin-start">{{ d.tipoArchivo }}</span>
+              </div>
+            </div>
+          </div>
+
+          <ion-icon name="chevron-forward" class="chevron-forward-icon"></ion-icon>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,342 @@
+.premium-header {
+  height: calc(64px + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--docly-background);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+
+  .shield-crest-small {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--docly-premium-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .logo-crest-icon {
+      font-size: 20px;
+      color: #ffffff;
+    }
+  }
+
+  .app-name {
+    font-size: 24px;
+    color: var(--docly-primary);
+  }
+
+  .user-avatar-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--docly-primary-light);
+    border: 2px solid rgba(79, 70, 229, 0.2);
+    color: var(--docly-primary);
+    font-size: 16px;
+    font-weight: 700;
+  }
+}
+
+.welcome-banner {
+  .welcome-text {
+    font-size: 26px;
+    color: var(--docly-primary);
+    margin: 0;
+  }
+
+  .welcome-subtext {
+    font-size: 14px;
+    color: var(--docly-on-surface-variant);
+    font-weight: 500;
+    margin: 4px 0 0 0;
+  }
+}
+
+.search-wrapper {
+  height: 56px;
+  padding: 0 16px;
+  border-radius: 16px;
+
+  .search-icon {
+    font-size: 22px;
+    color: var(--docly-primary);
+    margin-right: 12px;
+  }
+
+  .custom-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    height: 100%;
+    width: 100%;
+    font-size: 14px;
+    color: var(--docly-on-surface);
+
+    &::placeholder {
+      color: var(--docly-outline);
+    }
+  }
+
+  .clear-btn {
+    border: none;
+    background: transparent;
+    color: var(--docly-on-surface-variant);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.bento-container {
+  padding: 0 20px;
+
+  .bento-row {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+
+    .bento-card {
+      flex: 1;
+      height: 115px;
+      border-radius: 20px;
+      background: var(--docly-surface);
+      border: 1px solid var(--docly-outline-light);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+
+      .bento-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+        width: 100%;
+      }
+
+      .bento-lbl {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .bento-val {
+        font-size: 30px;
+        margin: 4px 0 2px 0;
+      }
+
+      .bento-sub {
+        font-size: 12px;
+        color: var(--docly-on-surface-variant);
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+.section-title {
+  font-size: 11px;
+  color: var(--docly-on-surface-variant);
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-top: 24px;
+  text-transform: uppercase;
+
+  &.no-pad {
+    margin-top: 0;
+  }
+}
+
+.quick-actions-wrapper {
+  background: var(--docly-surface);
+  border-radius: 20px;
+
+  .action-item {
+    cursor: pointer;
+
+    .icon-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--docly-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .act-icon {
+        font-size: 26px;
+        color: var(--docly-primary);
+      }
+
+      .red-dot {
+        top: 2px;
+        right: 2px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--docly-error);
+        border: 2px solid var(--docly-surface);
+      }
+    }
+
+    .act-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--docly-on-surface);
+      margin-top: 8px;
+    }
+  }
+}
+
+.alerts-list {
+  padding: 0 20px;
+}
+
+.alert-item {
+  margin-bottom: 10px;
+  border-radius: 20px;
+
+  .alert-content {
+    width: 100%;
+  }
+
+  .alert-icon-wrapper {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    .al-icon {
+      font-size: 22px;
+    }
+  }
+
+  .alert-texts {
+    flex: 1;
+
+    .alert-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--docly-on-surface);
+      margin: 0;
+    }
+
+    .alert-desc {
+      font-size: 12px;
+      color: var(--docly-on-surface-variant);
+      font-weight: 500;
+      line-height: 16px;
+      margin: 4px 0 0 0;
+    }
+  }
+}
+
+.see-all-btn {
+  font-size: 13px;
+  color: var(--docly-primary);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+
+  &:active {
+    background: var(--docly-primary-light);
+  }
+}
+
+.empty-card {
+  border-radius: 20px;
+  padding: 28px 24px;
+
+  .empty-icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    background: var(--docly-primary-light);
+    display: inline-flex;
+
+    .emp-icon {
+      font-size: 44px;
+      color: var(--docly-primary);
+    }
+  }
+
+  .empty-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--docly-on-surface);
+    margin: 0;
+  }
+
+  .empty-desc {
+    font-size: 12px;
+    color: var(--docly-on-surface-variant);
+    font-weight: 500;
+    line-height: 18px;
+    margin: 6px 0 0 0;
+  }
+
+  .btn-primary-gradient {
+    height: 50px;
+    border: none;
+    border-radius: 14px;
+    background: var(--docly-premium-gradient);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+
+    ion-icon {
+      font-size: 18px;
+    }
+  }
+}
+
+.document-item {
+  border-radius: 20px;
+
+  .doc-item-content {
+    width: 100%;
+  }
+
+  .doc-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--docly-primary-light);
+    flex-shrink: 0;
+
+    .d-icon {
+      font-size: 24px;
+      color: var(--docly-primary);
+    }
+  }
+
+  .doc-texts {
+    flex: 1;
+    overflow: hidden;
+
+    .doc-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--docly-on-surface);
+      margin: 0;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .doc-meta {
+      font-size: 12px;
+      color: var(--docly-on-surface-variant);
+      font-weight: 500;
+      margin: 2px 0 0 0;
+    }
+  }
+
+  .chevron-forward-icon {
+    font-size: 22px;
+    color: var(--docly-outline);
+  }
+}

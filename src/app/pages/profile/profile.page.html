@@ -1,0 +1,142 @@
+<ion-content [fullscreen]="true" style="--background: var(--docly-background);">
+  
+  <!-- Toolbar simple -->
+  <div class="simple-toolbar ion-display-flex ion-align-items-center ion-padding-horizontal">
+    <div class="header-logo ion-display-flex ion-align-items-center">
+      <div class="shield-crest-small pulse-logo">
+        <ion-icon name="shield" class="logo-crest-icon"></ion-icon>
+      </div>
+      <span class="app-name title-premium ion-margin-start">Docly</span>
+    </div>
+  </div>
+
+  <div class="ion-padding-bottom">
+    
+    <!-- Profile details container -->
+    <div class="profile-header-container ion-text-center ion-padding-vertical">
+      
+      <!-- Big Avatar Circle -->
+      <div class="big-avatar-circle ion-display-flex ion-align-items-center ion-justify-content-center ion-margin-bottom">
+        <span>{{ getInicial(usuario.nombre) }}</span>
+      </div>
+
+      <h2 class="user-name title-premium">{{ usuario.nombre }}</h2>
+      <p class="user-email">{{ usuario.email }}</p>
+
+      <!-- Badge metadata -->
+      <div class="meta-row ion-display-flex ion-justify-content-center ion-align-items-center ion-margin-top">
+        <div class="meta-chip">
+          <ion-icon name="folder-open" class="m-icon"></ion-icon>
+          <span class="m-text">{{ totalDocs }} {{ totalDocs === 1 ? 'archivo' : 'archivos' }}</span>
+        </div>
+        <div class="meta-chip ion-margin-start">
+          <ion-icon name="calendar" class="m-icon"></ion-icon>
+          <span class="m-text">Desde {{ getFechaFormateada(usuario.fechaRegistro) }}</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Edit Profile Card -->
+    <div class="wow-card edit-profile-card ion-margin-top ion-padding ion-margin-horizontal">
+      <div class="card-header ion-display-flex ion-justify-content-between ion-align-items-center">
+        <h3 class="card-title ion-no-margin">Datos personales</h3>
+        <button *ngIf="!editando" class="edit-btn springy-btn" (click)="editando = true">Editar</button>
+      </div>
+
+      <!-- View profile details -->
+      <div *ngIf="!editando" class="profile-info-grid ion-margin-top">
+        <div class="info-item">
+          <span class="info-label">Nombre</span>
+          <span class="info-val">{{ usuario.nombre }}</span>
+        </div>
+        <div class="info-item ion-margin-top">
+          <span class="info-label">Correo electrónico</span>
+          <span class="info-val">{{ usuario.email }}</span>
+        </div>
+      </div>
+
+      <!-- Edit profile details form -->
+      <div *ngIf="editando" class="profile-form ion-margin-top">
+        <div class="input-group">
+          <label class="input-label">Nombre</label>
+          <div class="input-field-wrapper ion-display-flex ion-align-items-center">
+            <ion-icon name="person-outline" class="input-icon"></ion-icon>
+            <input type="text" class="custom-input" [(ngModel)]="nombre" />
+          </div>
+        </div>
+
+        <div class="input-group ion-margin-top">
+          <label class="input-label">Correo electrónico</label>
+          <div class="input-field-wrapper ion-display-flex ion-align-items-center">
+            <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+            <input type="email" class="custom-input" [(ngModel)]="email" />
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions-row ion-display-flex ion-margin-top ion-justify-content-between">
+          <button class="btn-cancel springy-btn" (click)="cancelarEdicion()">Cancelar</button>
+          <button class="btn-save springy-btn" (click)="guardarPerfil()">Guardar cambios</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security & Tools options list -->
+    <div class="wow-card options-card ion-margin-top ion-margin-horizontal">
+      <div class="options-list">
+        
+        <!-- Bóveda & Seguridad -->
+        <div class="option-item ion-display-flex ion-align-items-center springy-btn ion-padding" (click)="irSeguridad()">
+          <div class="option-icon-circle ion-display-flex ion-align-items-center ion-justify-content-center">
+            <ion-icon name="lock-closed" class="opt-icon"></ion-icon>
+          </div>
+          <div class="option-texts ion-margin-start">
+            <h4 class="opt-title">Bóveda & Seguridad</h4>
+            <p class="opt-desc">PIN, Biometría y copias de seguridad.</p>
+          </div>
+          <ion-icon name="chevron-forward" class="opt-chevron"></ion-icon>
+        </div>
+
+        <div class="sep-line"></div>
+
+        <!-- Cerrar Sesión -->
+        <div class="option-item ion-display-flex ion-align-items-center springy-btn ion-padding" (click)="cerrarSesion()">
+          <div class="option-icon-circle ion-display-flex ion-align-items-center ion-justify-content-center" style="background: rgba(148, 163, 184, 0.1);">
+            <ion-icon name="log-out" class="opt-icon" style="color: var(--docly-on-surface-variant);"></ion-icon>
+          </div>
+          <div class="option-texts ion-margin-start">
+            <h4 class="opt-title" style="color: var(--docly-on-surface-variant);">Cerrar sesión</h4>
+            <p class="opt-desc">Salir temporalmente de tu bóveda.</p>
+          </div>
+          <ion-icon name="chevron-forward" class="opt-chevron"></ion-icon>
+        </div>
+
+        <div class="sep-line"></div>
+
+        <!-- Reiniciar Bóveda -->
+        <div class="option-item ion-display-flex ion-align-items-center springy-btn ion-padding" (click)="borrarTodo()">
+          <div class="option-icon-circle ion-display-flex ion-align-items-center ion-justify-content-center" style="background: var(--docly-error-light);">
+            <ion-icon name="trash" class="opt-icon" style="color: var(--docly-error);"></ion-icon>
+          </div>
+          <div class="option-texts ion-margin-start">
+            <h4 class="opt-title" style="color: var(--docly-error-text);">Reiniciar Bóveda</h4>
+            <p class="opt-desc">Restablecer la app y borrar datos locales.</p>
+          </div>
+          <ion-icon name="chevron-forward" class="opt-chevron"></ion-icon>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Local security badge -->
+    <div class="local-security-badge ion-display-flex ion-align-items-center ion-justify-content-center ion-margin-top ion-margin-bottom">
+      <ion-icon name="shield-checkmark" class="sec-icon"></ion-icon>
+      <span class="sec-text ion-margin-start">SEGURIDAD LOCAL GARANTIZADA</span>
+    </div>
+
+    <div style="height: 100px;"></div>
+
+  </div>
+
+</ion-content>

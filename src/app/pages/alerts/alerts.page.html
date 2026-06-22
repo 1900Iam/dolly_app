@@ -1,0 +1,63 @@
+<ion-content class="ion-padding" [fullscreen]="true" style="--background: var(--docly-background);">
+  
+  <!-- Navigation Header Toolbar -->
+  <div class="top-nav ion-display-flex ion-align-items-center ion-margin-bottom">
+    <button class="back-btn springy-btn" (click)="volver()">
+      <ion-icon name="arrow-back"></ion-icon>
+    </button>
+  </div>
+
+  <div class="ion-padding-bottom">
+    
+    <!-- Title banner -->
+    <div class="title-banner ion-margin-bottom">
+      <h1 class="page-title title-premium">Mis Alertas</h1>
+      <p class="page-subtitle">Seguimiento de Vencimientos de Documentos</p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="alertas.length === 0" class="empty-container ion-margin-top">
+      <div class="wow-card empty-card ion-padding ion-text-center">
+        <div class="empty-icon-circle ion-display-flex ion-align-items-center ion-justify-content-center ion-margin-bottom">
+          <ion-icon name="notifications-off-outline" class="emp-icon"></ion-icon>
+        </div>
+        <h3 class="empty-title">Sin Alertas de Expiración</h3>
+        <p class="empty-desc">Ninguno de tus documentos en boveda vencerá pronto o tiene fecha configurada.</p>
+      </div>
+    </div>
+
+    <!-- Alerts List -->
+    <div *ngIf="alertas.length > 0" class="alerts-list ion-margin-top">
+      <div *ngFor="let d of alertas" 
+           class="wow-card alert-item ion-margin-bottom springy-btn" 
+           (click)="abrirDoc(d)"
+           [style.border-left]="getAlertaInfo(d).border">
+        
+        <div class="alert-content ion-padding ion-display-flex ion-align-items-start">
+          
+          <!-- State Circular Icon -->
+          <div class="alert-icon-wrapper ion-display-flex ion-align-items-center ion-justify-content-center" 
+               [style.background]="getAlertaInfo(d).bg">
+            <ion-icon [name]="getAlertaInfo(d).icon" [style.color]="getAlertaInfo(d).fg" class="al-icon"></ion-icon>
+          </div>
+
+          <!-- Alert Details -->
+          <div class="alert-texts ion-margin-start">
+            <div class="header-row ion-display-flex ion-justify-content-between ion-align-items-center">
+              <h3 class="alert-title">{{ d.nombre }}</h3>
+              <div class="cat-pill ion-display-flex ion-align-items-center ion-padding-horizontal">
+                <ion-icon [name]="getIconoCategoria(d.categoria)" class="pill-icon ion-margin-end"></ion-icon>
+                <span class="pill-lbl">{{ d.categoria }}</span>
+              </div>
+            </div>
+            <p class="alert-desc ion-margin-top">{{ getAlertaInfo(d).desc }}</p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>

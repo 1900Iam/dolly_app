@@ -1,0 +1,65 @@
+<ion-content class="ion-padding" [fullscreen]="true" style="--background: var(--docly-background);">
+  
+  <!-- Navigation Header Toolbar -->
+  <div class="top-nav ion-display-flex ion-align-items-center ion-margin-bottom">
+    <button class="back-btn springy-btn" (click)="volver()">
+      <ion-icon name="arrow-back"></ion-icon>
+    </button>
+  </div>
+
+  <div class="ion-padding-bottom">
+    
+    <!-- Title banner -->
+    <div class="title-banner ion-margin-bottom">
+      <h1 class="page-title title-premium">Organizador Manual</h1>
+      <p class="page-subtitle">Mueve y categoriza tus documentos rápidamente.</p>
+    </div>
+
+    <!-- Empty state if no documents -->
+    <div *ngIf="docsDraft.length === 0" class="empty-container ion-margin-top">
+      <div class="wow-card empty-card ion-padding ion-text-center">
+        <div class="empty-icon-circle ion-display-flex ion-align-items-center ion-justify-content-center ion-margin-bottom">
+          <ion-icon name="options-outline" class="emp-icon"></ion-icon>
+        </div>
+        <h3 class="empty-title">Sin Documentos</h3>
+        <p class="empty-desc">No hay ningún documento guardado para organizar. Sube un archivo primero.</p>
+      </div>
+    </div>
+
+    <!-- Editable Documents List -->
+    <div *ngIf="docsDraft.length > 0" class="organize-list ion-margin-top">
+      <div *ngFor="let d of docsDraft" class="wow-card doc-organize-item ion-margin-bottom ion-padding">
+        <div class="item-content ion-display-flex ion-align-items-center ion-justify-content-between">
+          
+          <div class="ion-display-flex ion-align-items-center" style="max-width: 55%;">
+            <div class="doc-icon-wrapper ion-display-flex ion-align-items-center ion-justify-content-center">
+              <ion-icon [name]="getIconoCategoria(d.categoria)" class="d-icon"></ion-icon>
+            </div>
+            <span class="doc-name ion-margin-start">{{ d.nombre }}</span>
+          </div>
+
+          <!-- Dropdown category selector -->
+          <div class="select-wrapper ion-display-flex ion-align-items-center ion-justify-content-between">
+            <select class="custom-select" [(ngModel)]="d.categoria">
+              <option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option>
+            </select>
+            <ion-icon name="arrow-down" class="chevron-down"></ion-icon>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions buttons -->
+    <div *ngIf="docsDraft.length > 0" class="form-actions-buttons ion-display-flex ion-margin-top">
+      <button class="btn-cancel springy-btn" (click)="volver()">Cancelar</button>
+      <button class="btn-primary-gradient springy-btn ion-margin-start" (click)="guardarTodo()">
+        Guardar Todo
+      </button>
+    </div>
+
+    <div style="height: 100px;"></div>
+
+  </div>
+
+</ion-content>

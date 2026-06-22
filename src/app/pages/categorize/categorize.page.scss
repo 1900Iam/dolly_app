@@ -1,0 +1,282 @@
+.top-nav {
+  margin-top: 10px;
+
+  .back-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--docly-primary);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    &:active {
+      background: var(--docly-primary-light);
+    }
+  }
+}
+
+/* 1. Scanning Mode */
+.scanning-title {
+  font-size: 24px;
+  color: var(--docly-on-surface);
+  margin: 0;
+}
+
+.scanning-subtitle {
+  font-size: 13px;
+  color: var(--docly-on-surface-variant);
+  line-height: 18px;
+  padding: 0 14px;
+  margin: 8px 0 0 0;
+}
+
+.scanner-frame-box {
+  width: 200px;
+  height: 200px;
+  border-radius: 24px;
+  border: 1.5px solid var(--docly-primary);
+  background: var(--docly-surface);
+  margin: 40px auto;
+  overflow: hidden;
+
+  .scanner-main-icon {
+    font-size: 72px;
+    color: var(--docly-primary);
+  }
+
+  .scanner-file-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--docly-on-surface-variant);
+    padding: 0 14px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    width: 90%;
+  }
+}
+
+.loader-section {
+  .loader-sub {
+    font-size: 12px;
+    color: var(--docly-on-surface-variant);
+    margin: 4px 0 0 0;
+  }
+}
+
+.offline-badge {
+  color: var(--docly-success-text);
+
+  .off-icon {
+    font-size: 16px;
+    color: var(--docly-success);
+  }
+
+  .off-text {
+    font-size: 11px;
+    font-weight: 700;
+  }
+}
+
+/* 2. Success Mode */
+.success-banner {
+  .success-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--docly-success-light);
+    margin: 0 auto;
+
+    .suc-icon {
+      font-size: 32px;
+      color: var(--docly-success);
+    }
+  }
+
+  .success-title {
+    font-size: 24px;
+    color: var(--docly-on-surface);
+    margin: 0;
+  }
+
+  .success-subtitle {
+    font-size: 13px;
+    color: var(--docly-on-surface-variant);
+    font-weight: 500;
+    margin: 6px 0 0 0;
+  }
+}
+
+.confidence-card {
+  border-radius: 20px;
+}
+
+.conf-content {
+  width: 100%;
+
+  .conf-tag {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--docly-primary);
+    letter-spacing: 1px;
+  }
+
+  .conf-desc {
+    font-size: 13px;
+    color: var(--docly-on-surface-variant);
+    line-height: 18px;
+    margin: 4px 0 0 0;
+  }
+}
+
+.confidence-ring-wrapper {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: block;
+  flex-shrink: 0;
+  flex-grow: 0;
+
+  .ring-svg {
+    display: block;
+    width: 64px;
+    height: 64px;
+    transform: rotate(-90deg);
+    flex-shrink: 0;
+  }
+
+  .ring-fill {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.8s ease-in-out;
+  }
+
+  .ring-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0;
+  }
+}
+
+.form-card {
+  border-radius: 20px;
+  
+  .form-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--docly-on-surface);
+    margin: 0 0 14px 0;
+  }
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+
+  .input-label {
+    font-size: 13px;
+    color: var(--docly-on-surface);
+    font-weight: 600;
+    margin-bottom: 6px;
+    padding-left: 2px;
+  }
+
+  .input-field-wrapper, .select-field-wrapper {
+    background: var(--docly-surface);
+    border: 1px solid var(--docly-outline-light);
+    border-radius: 14px;
+    height: 50px;
+    padding: 0 14px;
+    transition: border-color 0.2s ease;
+
+    &:focus-within {
+      border-color: var(--docly-primary);
+      background: var(--docly-background);
+    }
+
+    .input-icon {
+      font-size: 20px;
+      color: var(--docly-primary);
+      margin-right: 10px;
+    }
+
+    .custom-input {
+      border: none;
+      outline: none;
+      background: transparent;
+      height: 100%;
+      width: 100%;
+      font-size: 14px;
+      color: var(--docly-on-surface);
+    }
+
+    .custom-select {
+      border: none;
+      outline: none;
+      background: transparent;
+      height: 100%;
+      width: 100%;
+      font-size: 14px;
+      color: var(--docly-on-surface);
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+  }
+
+  .tags-row {
+    gap: 8px;
+
+    .tag-pill {
+      background: var(--docly-primary-light);
+      color: var(--docly-primary);
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 6px 12px;
+      text-transform: uppercase;
+    }
+  }
+}
+
+.form-actions-buttons {
+  width: 100%;
+  gap: 12px;
+
+  button {
+    flex: 1;
+    height: 54px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-cancel {
+    border: 1.5px solid var(--docly-outline);
+    background: var(--docly-surface);
+    color: var(--docly-on-surface);
+  }
+
+  .btn-primary-gradient {
+    border: none;
+    background: var(--docly-premium-gradient);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+
+    &:disabled {
+      background: var(--docly-outline-light);
+      color: var(--docly-outline);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+  }
+}

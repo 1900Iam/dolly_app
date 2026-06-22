@@ -1,0 +1,76 @@
+.custom-tab-bar {
+  background: var(--docly-surface);
+  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.05);
+  height: 76px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  ion-tab-button {
+    background: transparent;
+    border-radius: 16px;
+    height: 48px;
+    min-width: 60px;
+    margin: 0 4px;
+    transition: all 0.25s ease;
+    --color: var(--docly-on-surface-variant);
+    --color-selected: var(--docly-primary);
+
+    ion-icon {
+      font-size: 22px;
+      transition: transform 0.2s ease;
+    }
+
+    ion-label {
+      font-size: 12px;
+      font-weight: 700;
+      margin-left: 8px;
+      animation: fadeIn 0.25s ease forwards;
+    }
+
+    &.tab-selected {
+      background: var(--docly-primary-light);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+      flex: 1.4;
+      max-width: 140px;
+
+      ion-icon {
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+
+.custom-fab {
+  bottom: 84px; /* Position it elegantly above the bottom tab bar */
+  right: 18px;
+
+  ion-fab-button {
+    --background: var(--docly-primary);
+    --background-activated: var(--docly-primary-dark);
+    --box-shadow: 0 6px 18px rgba(79, 70, 229, 0.3);
+    width: 60px;
+    height: 60px;
+
+    ion-icon {
+      font-size: 30px;
+      color: #ffffff;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

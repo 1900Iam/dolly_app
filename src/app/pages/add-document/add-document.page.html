@@ -1,0 +1,151 @@
+<ion-content class="ion-padding" [fullscreen]="true" style="--background: var(--docly-background);">
+  
+  <!-- Navigation Header Toolbar -->
+  <div class="top-nav ion-display-flex ion-align-items-center ion-margin-bottom">
+    <button class="back-btn springy-btn" (click)="cancelar()">
+      <ion-icon name="close"></ion-icon>
+    </button>
+  </div>
+
+  <div class="ion-padding-bottom">
+    
+    <!-- Title banner -->
+    <div class="title-banner ion-margin-bottom">
+      <h1 class="page-title title-premium">Subir Documento</h1>
+      <p class="page-subtitle">Añade un archivo seguro a tu bóveda local.</p>
+    </div>
+
+    <!-- Image Preview Box (if uploaded) -->
+    <div *ngIf="finalImageUri" class="preview-container ion-margin-bottom">
+      <div class="wow-card preview-card ion-display-flex ion-align-items-center ion-justify-content-center">
+        <img [src]="finalImageUri" class="preview-img" alt="Vista previa del documento" />
+      </div>
+    </div>
+
+    <!-- Upload bento row (Cámara, Archivos, Escáner) -->
+    <div class="upload-bento-row ion-display-flex ion-justify-content-between ion-margin-bottom">
+      
+      <div class="bento-box springy-btn ion-display-flex ion-flex-direction-column ion-align-items-center ion-justify-content-center" (click)="tomarFoto()">
+        <ion-icon name="camera" class="box-icon"></ion-icon>
+        <span class="box-label">Cámara</span>
+      </div>
+
+      <div class="bento-box springy-btn ion-display-flex ion-flex-direction-column ion-align-items-center ion-justify-content-center" (click)="abrirArchivos()">
+        <ion-icon name="document-text" class="box-icon"></ion-icon>
+        <span class="box-label">Archivos</span>
+      </div>
+
+      <div class="bento-box springy-btn ion-display-flex ion-flex-direction-column ion-align-items-center ion-justify-content-center" (click)="escanearDocumento()">
+        <ion-icon name="document-scanner" class="box-icon"></ion-icon>
+        <span class="box-label">Escáner</span>
+      </div>
+
+    </div>
+
+    <!-- Core Document data card -->
+    <div class="wow-card form-card ion-margin-bottom ion-padding">
+      <div class="form-container">
+        
+        <!-- Nombre del documento -->
+        <div class="input-group">
+          <label class="input-label">Nombre del documento</label>
+          <div class="input-field-wrapper ion-display-flex ion-align-items-center">
+            <ion-icon name="document-outline" class="input-icon"></ion-icon>
+            <input type="text" placeholder="Escribe el nombre del archivo..." class="custom-input" [(ngModel)]="nombre" />
+          </div>
+        </div>
+
+        <!-- Categoría / Carpeta -->
+        <div class="input-group ion-margin-top">
+          <label class="input-label">Categoría / Carpeta</label>
+          <div class="select-field-wrapper ion-display-flex ion-align-items-center ion-justify-content-between">
+            <ion-icon name="folder-outline" class="input-icon"></ion-icon>
+            <select class="custom-select" [(ngModel)]="categoria">
+              <option value="Selecciona categoría" disabled selected>Selecciona categoría</option>
+              <option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Fecha de Vencimiento configuration -->
+        <div class="input-group ion-margin-top">
+          <label class="input-label">Fecha de vencimiento</label>
+          <div class="switch-row ion-display-flex ion-justify-content-between ion-align-items-center ion-padding-vertical">
+            <span class="switch-label">Sin fecha de vencimiento</span>
+            <ion-toggle color="primary" [(ngModel)]="sinVencimiento" (ngModelChange)="toggleSinVencimiento()"></ion-toggle>
+          </div>
+
+          <!-- Datepicker if NOT sinVencimiento -->
+          <div *ngIf="!sinVencimiento" class="datepicker-wrapper ion-margin-top ion-padding ion-display-flex ion-align-items-center ion-justify-content-between">
+            <ion-icon name="calendar-outline" class="input-icon"></ion-icon>
+            <ion-datetime-button datetime="datetime"></ion-datetime-button>
+            <ion-modal [keepContentsMounted]="true">
+              <ng-template>
+                <ion-datetime id="datetime" presentation="date" (ionChange)="onFechaVencimientoChange($event)"></ion-datetime>
+              </ng-template>
+            </ion-modal>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Optional metadata card -->
+    <div class="wow-card form-card ion-margin-bottom ion-padding">
+      <div class="form-container">
+        
+        <!-- Nota adicional -->
+        <div class="input-group">
+          <label class="input-label">Nota adicional (Opcional)</label>
+          <div class="input-field-wrapper ion-display-flex ion-align-items-center">
+            <ion-icon name="create-outline" class="input-icon"></ion-icon>
+            <input type="text" placeholder="Añade notas breves sobre el documento..." class="custom-input" [(ngModel)]="nota" />
+          </div>
+        </div>
+
+        <!-- Formato de archivo -->
+        <div class="input-group ion-margin-top">
+          <label class="input-label">Formato de Archivo</label>
+          <div class="select-field-wrapper ion-display-flex ion-align-items-center ion-justify-content-between">
+            <ion-icon name="code-working-outline" class="input-icon"></ion-icon>
+            <select class="custom-select" [(ngModel)]="tipoArchivo">
+              <option *ngFor="let t of tipos" [value]="t">{{ t }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Etiqueta / Tag -->
+        <div class="input-group ion-margin-top">
+          <label class="input-label">Etiqueta / Tag</label>
+          <div class="select-field-wrapper ion-display-flex ion-align-items-center ion-justify-content-between">
+            <ion-icon name="pricetag-outline" class="input-icon"></ion-icon>
+            <select class="custom-select" [(ngModel)]="etiqueta">
+              <option *ngFor="let tag of etiquetas" [value]="tag">{{ tag }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Marcar como importante switch -->
+        <div class="switch-row ion-display-flex ion-justify-content-between ion-align-items-center ion-padding-vertical ion-margin-top">
+          <span class="switch-label">Marcar como Importante ★</span>
+          <ion-toggle color="primary" [(ngModel)]="importante"></ion-toggle>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Form Actions trigger buttons -->
+    <div class="form-actions-buttons ion-display-flex ion-margin-top">
+      <button class="btn-cancel springy-btn" (click)="cancelar()">Cancelar</button>
+      <button class="btn-primary-gradient springy-btn ion-margin-start" 
+              [disabled]="!nombre.trim() || categoria === 'Selecciona categoría'"
+              (click)="continuar()">
+        Continuar
+      </button>
+    </div>
+
+    <div style="height: 100px;"></div>
+
+  </div>
+
+</ion-content>

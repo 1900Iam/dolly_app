@@ -1,0 +1,148 @@
+.welcome-container {
+  height: 100%;
+  min-height: 85vh;
+  padding: 20px 10px;
+}
+
+.top-logo {
+  margin-top: 20px;
+  background: rgba(238, 242, 255, 0.5);
+  border-radius: 16px;
+  padding: 8px 16px;
+
+  .logo-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--docly-premium-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .logo-icon {
+      font-size: 22px;
+      color: #ffffff;
+    }
+  }
+
+  .app-name {
+    font-size: 26px;
+    color: var(--docly-primary);
+  }
+}
+
+.graphic-container {
+  width: 100%;
+  max-width: 320px;
+  margin: 30px 0;
+
+  .glow-backdrop {
+    width: 100%;
+    aspect-ratio: 1.05;
+    background: linear-gradient(135deg, var(--docly-surface) 0%, rgba(238, 242, 255, 0.4) 100%);
+    border: 1px solid var(--docly-outline-light);
+    border-radius: 28px;
+  }
+
+  .pulse-ring {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.12) 0%, transparent 70%);
+
+    .shield-main-icon {
+      font-size: 84px;
+      color: var(--docly-primary);
+    }
+  }
+
+  .verified-badge {
+    top: 15px;
+    right: 15px;
+    background: var(--docly-surface);
+    border: 1px solid var(--docly-outline-light);
+    border-radius: 14px;
+    padding: 6px 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+
+    .check-icon {
+      color: var(--docly-success);
+      font-size: 16px;
+    }
+
+    .verified-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--docly-success-text);
+      margin-left: 5px;
+    }
+  }
+}
+
+.welcome-title {
+  font-size: 28px;
+  color: var(--docly-on-surface);
+  line-height: 36px;
+  padding: 0 10px;
+}
+
+.welcome-subtitle {
+  font-size: 14px;
+  color: var(--docly-on-surface-variant);
+  line-height: 22px;
+  margin-top: 12px;
+  padding: 0 16px;
+}
+
+.actions-container {
+  padding: 20px 10px;
+}
+
+.btn-primary-gradient {
+  height: 58px;
+  border: none;
+  border-radius: 18px;
+  background: var(--docly-premium-gradient);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.25);
+
+  .btn-arrow {
+    margin-left: 8px;
+    font-size: 20px;
+  }
+}
+
+.btn-secondary-outline {
+  height: 58px;
+  border: 2px solid var(--docly-outline-light);
+  border-radius: 18px;
+  background: var(--docly-surface);
+  color: var(--docly-primary);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.security-badge {
+  background: rgba(148, 163, 184, 0.1);
+  border-radius: 20px;
+  padding: 8px 16px;
+  margin-top: 15px;
+
+  .lock-icon {
+    color: var(--docly-on-surface-variant);
+    font-size: 13px;
+  }
+
+  .security-text {
+    font-size: 11px;
+    color: var(--docly-on-surface-variant);
+    font-weight: 500;
+  }
+}

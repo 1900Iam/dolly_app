@@ -1,0 +1,87 @@
+<ion-content class="ion-padding" [fullscreen]="true" style="--background: var(--docly-background);">
+  <div class="register-wrapper ion-display-flex ion-flex-direction-column ion-justify-content-between">
+    
+    <!-- Top toolbar / Back button -->
+    <div class="top-nav ion-display-flex ion-align-items-center">
+      <button class="back-btn springy-btn" (click)="volver()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </button>
+    </div>
+
+    <!-- Top Crest Title -->
+    <div class="crest-container ion-text-center">
+      <div class="shield-crest pulse-logo">
+        <ion-icon name="shield" class="crest-icon"></ion-icon>
+      </div>
+      <h2 class="app-title title-premium">Crear Cuenta</h2>
+      <p class="app-subtitle">Crea tu bóveda encriptada local hoy.</p>
+    </div>
+
+    <!-- Register form card -->
+    <div class="wow-card register-card ion-margin-top ion-padding">
+      <div class="form-container">
+        
+        <!-- Nombre field -->
+        <div class="input-group">
+          <label class="input-label">Nombre completo</label>
+          <div class="input-field-wrapper ion-display-flex ion-align-items-center">
+            <ion-icon name="person-outline" class="input-icon"></ion-icon>
+            <input type="text" placeholder="Ej. Juan Pérez" class="custom-input" [(ngModel)]="nombre" (ngModelChange)="error = null" />
+          </div>
+        </div>
+
+        <!-- Email field -->
+        <div class="input-group ion-margin-top">
+          <label class="input-label">Correo electrónico</label>
+          <div class="input-field-wrapper ion-display-flex ion-align-items-center">
+            <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+            <input type="email" placeholder="ejemplo@correo.com" class="custom-input" [(ngModel)]="email" (ngModelChange)="error = null" />
+          </div>
+        </div>
+
+        <!-- Password field -->
+        <div class="input-group ion-margin-top">
+          <label class="input-label">Contraseña</label>
+          <div class="input-field-wrapper ion-display-flex ion-align-items-center">
+            <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+            <input type="password" placeholder="Mínimo 4 caracteres..." class="custom-input" [(ngModel)]="password" (ngModelChange)="error = null" />
+          </div>
+        </div>
+
+        <!-- Confirm Password field -->
+        <div class="input-group ion-margin-top">
+          <label class="input-label">Confirmar Contraseña</label>
+          <div class="input-field-wrapper ion-display-flex ion-align-items-center">
+            <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+            <input type="password" placeholder="Repite tu contraseña..." class="custom-input" [(ngModel)]="confirmPassword" (ngModelChange)="error = null" />
+          </div>
+        </div>
+
+        <!-- Error alert -->
+        <div *ngIf="error" class="error-banner ion-margin-top ion-display-flex ion-align-items-center">
+          <ion-icon name="alert-circle" class="error-icon"></ion-icon>
+          <span class="error-text ion-margin-start">{{ error }}</span>
+        </div>
+
+        <!-- Register Button -->
+        <button class="btn-primary-gradient springy-btn ion-width-100 ion-margin-top" (click)="registrar()">
+          Crear cuenta
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Redirect to Login -->
+    <div class="login-redirect ion-text-center ion-margin-vertical">
+      <span class="redirect-txt">¿Ya tienes una cuenta? </span>
+      <span class="redirect-action" (click)="irLogin()">Iniciar sesión</span>
+    </div>
+
+    <!-- Local security badge -->
+    <div class="local-security-badge ion-display-flex ion-align-items-center ion-justify-content-center ion-margin-bottom">
+      <ion-icon name="shield-checkmark" class="sec-icon"></ion-icon>
+      <span class="sec-text ion-margin-start">SEGURIDAD LOCAL GARANTIZADA</span>
+    </div>
+
+  </div>
+</ion-content>

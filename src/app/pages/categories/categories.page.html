@@ -1,0 +1,61 @@
+<ion-content [fullscreen]="true" style="--background: var(--docly-background);">
+  
+  <!-- Toolbar simple -->
+  <div class="simple-toolbar ion-display-flex ion-align-items-center ion-padding-horizontal">
+    <div class="header-logo ion-display-flex ion-align-items-center">
+      <div class="shield-crest-small pulse-logo">
+        <ion-icon name="shield" class="logo-crest-icon"></ion-icon>
+      </div>
+      <span class="app-name title-premium ion-margin-start">Docly</span>
+    </div>
+  </div>
+
+  <div class="ion-padding-bottom">
+    
+    <!-- Title banner -->
+    <div class="categories-title-banner ion-padding-horizontal ion-margin-top">
+      <h1 class="page-title title-premium">Carpetas</h1>
+      <p class="page-subtitle">Estructura & Organizador de Bóveda</p>
+    </div>
+
+    <!-- Categories List Grid -->
+    <div class="categories-grid ion-padding-horizontal ion-margin-top">
+      <div *ngFor="let c of categorias" class="wow-card category-card ion-margin-bottom springy-btn" (click)="abrirCategoria(c.nombre)">
+        <div class="cat-content ion-padding ion-display-flex ion-align-items-center">
+          
+          <!-- Category Color Accent Circle -->
+          <div class="cat-icon-circle ion-display-flex ion-align-items-center ion-justify-content-center" [style.background]="c.color + '18'">
+            <ion-icon [name]="c.icono" [style.color]="c.color" class="c-icon"></ion-icon>
+          </div>
+
+          <!-- Category details -->
+          <div class="cat-details ion-margin-start">
+            <div class="cat-label-row ion-display-flex ion-justify-content-between ion-align-items-center">
+              <span class="cat-name">{{ c.nombre }}</span>
+              <span class="cat-count">{{ c.count }} {{ c.count === 1 ? 'archivo' : 'archivos' }}</span>
+            </div>
+            
+            <!-- Category progress bar relative to total -->
+            <div class="progress-bar-container ion-margin-top ion-position-relative">
+              <div class="progress-fill" [style.background]="c.color" [style.width]="(c.porcentaje * 100) + '%'"></div>
+            </div>
+          </div>
+
+          <ion-icon name="chevron-forward" class="chevron-forward-icon"></ion-icon>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Manual Organize Button -->
+    <div class="organize-container ion-padding ion-margin-top">
+      <button class="btn-secondary-outline springy-btn ion-width-100 ion-display-flex ion-align-items-center ion-justify-content-center" (click)="organizarManualmente()">
+        <ion-icon name="options" class="ion-margin-end"></ion-icon> Organizar manualmente
+      </button>
+    </div>
+
+    <div style="height: 100px;"></div>
+
+  </div>
+
+</ion-content>

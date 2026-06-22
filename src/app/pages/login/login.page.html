@@ -1,0 +1,90 @@
+<ion-content class="ion-padding" [fullscreen]="true" style="--background: var(--docly-background);">
+  <div class="login-wrapper ion-display-flex ion-flex-direction-column ion-justify-content-between">
+    
+    <!-- Top toolbar / Back button -->
+    <div class="top-nav ion-display-flex ion-align-items-center">
+      <button class="back-btn springy-btn" (click)="volver()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </button>
+    </div>
+
+    <!-- Top Shield Crest -->
+    <div class="crest-container ion-text-center">
+      <div class="shield-crest pulse-logo">
+        <ion-icon name="shield" class="crest-icon"></ion-icon>
+      </div>
+      <h2 class="app-title title-premium">Docly</h2>
+      <p class="app-subtitle">Accede de forma segura a tus documentos.</p>
+    </div>
+
+    <!-- Card with inputs -->
+    <div class="wow-card login-card ion-margin-top ion-padding">
+      <div class="form-container">
+        
+        <!-- Email field -->
+        <div class="input-group">
+          <label class="input-label">Correo electrónico</label>
+          <div class="input-field-wrapper ion-display-flex ion-align-items-center">
+            <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+            <input type="email" placeholder="ejemplo@correo.com" class="custom-input" [(ngModel)]="email" (ngModelChange)="error = null" />
+          </div>
+        </div>
+
+        <!-- Password field -->
+        <div class="input-group ion-margin-top">
+          <div class="label-row ion-display-flex ion-justify-content-between ion-align-items-center">
+            <label class="input-label">Contraseña</label>
+            <span class="forgot-link" (click)="recuperarContrasena()">¿Olvidaste tu contraseña?</span>
+          </div>
+          <div class="input-field-wrapper ion-display-flex ion-align-items-center">
+            <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+            <input type="password" placeholder="Tu contraseña..." class="custom-input" [(ngModel)]="password" (ngModelChange)="error = null" />
+          </div>
+        </div>
+
+        <!-- Error alert -->
+        <div *ngIf="error" class="error-banner ion-margin-top ion-display-flex ion-align-items-center">
+          <ion-icon name="alert-circle" class="error-icon"></ion-icon>
+          <span class="error-text ion-margin-start">{{ error }}</span>
+        </div>
+
+        <!-- Login Button -->
+        <button class="btn-primary-gradient springy-btn ion-width-100 ion-margin-top" (click)="login()">
+          Iniciar sesión
+        </button>
+
+        <div class="separator-row ion-display-flex ion-align-items-center ion-margin-vertical">
+          <div class="sep-line"></div>
+          <span class="sep-text">O CONTINÚA CON</span>
+          <div class="sep-line"></div>
+        </div>
+
+        <!-- Biometric bypass -->
+        <div class="biometric-row ion-display-flex ion-justify-content-between">
+          <button class="biometric-btn springy-btn ion-display-flex ion-flex-direction-column ion-align-items-center ion-justify-content-center" (click)="loginBiometrico('Huella')">
+            <ion-icon name="finger-print" class="bio-icon"></ion-icon>
+            <span class="bio-lbl ion-margin-top">Huella</span>
+          </button>
+          <button class="biometric-btn springy-btn ion-display-flex ion-flex-direction-column ion-align-items-center ion-justify-content-center" (click)="loginBiometrico('PIN')">
+            <ion-icon name="keypad" class="bio-icon"></ion-icon>
+            <span class="bio-lbl ion-margin-top">PIN</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Redirect to Register -->
+    <div class="register-redirect ion-text-center ion-margin-vertical">
+      <span class="redirect-txt">¿No tienes una cuenta? </span>
+      <span class="redirect-action" (click)="crearCuenta()">Crear cuenta</span>
+    </div>
+
+    <!-- Local security badge -->
+    <div class="local-security-badge ion-display-flex ion-align-items-center ion-justify-content-center ion-margin-bottom">
+      <ion-icon name="shield-checkmark" class="sec-icon"></ion-icon>
+      <span class="sec-text ion-margin-start">SEGURIDAD LOCAL GARANTIZADA</span>
+    </div>
+
+  </div>
+</ion-content>

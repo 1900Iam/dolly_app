@@ -1,0 +1,7 @@
+{
+  "name": "docly",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

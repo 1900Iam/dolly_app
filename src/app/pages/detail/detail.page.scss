@@ -1,0 +1,207 @@
+.top-nav {
+  margin-top: 10px;
+
+  .back-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--docly-primary);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    &:active {
+      background: var(--docly-primary-light);
+    }
+  }
+
+  .delete-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--docly-error);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    &:active {
+      background: var(--docly-error-light);
+    }
+  }
+}
+
+.title-banner {
+  .page-title {
+    font-size: 22px;
+    color: var(--docly-on-surface);
+    margin: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 65%;
+  }
+
+  .page-subtitle {
+    font-size: 13px;
+    color: var(--docly-on-surface-variant);
+    font-weight: 500;
+    margin: 4px 0 0 0;
+  }
+
+  .status-pill {
+    border-radius: 20px;
+    padding: 6px 12px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+
+    .st-icon {
+      font-size: 14px;
+    }
+
+    .st-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+  }
+}
+
+.preview-container {
+  .preview-card {
+    height: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .preview-img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+}
+
+.form-card {
+  border-radius: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+
+  .input-label {
+    font-size: 13px;
+    color: var(--docly-on-surface);
+    font-weight: 600;
+    margin-bottom: 6px;
+    padding-left: 2px;
+  }
+
+  .input-field-wrapper, .select-field-wrapper {
+    background: var(--docly-surface);
+    border: 1px solid var(--docly-outline-light);
+    border-radius: 14px;
+    height: 52px;
+    padding: 0 14px;
+    transition: border-color 0.2s ease;
+
+    &:focus-within {
+      border-color: var(--docly-primary);
+      background: var(--docly-background);
+    }
+
+    .input-icon {
+      font-size: 20px;
+      color: var(--docly-primary);
+      margin-right: 10px;
+    }
+
+    .custom-input {
+      border: none;
+      outline: none;
+      background: transparent;
+      height: 100%;
+      width: 100%;
+      font-size: 14px;
+      color: var(--docly-on-surface);
+    }
+
+    .custom-select {
+      border: none;
+      outline: none;
+      background: transparent;
+      height: 100%;
+      width: 100%;
+      font-size: 14px;
+      color: var(--docly-on-surface);
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+  }
+}
+
+.switch-row {
+  width: 100%;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+
+  .switch-label {
+    font-size: 14px;
+    color: var(--docly-on-surface-variant);
+    font-weight: 600;
+  }
+}
+
+.datepicker-wrapper {
+  background: var(--docly-surface);
+  border: 1px solid var(--docly-outline-light);
+  border-radius: 14px;
+  height: 54px;
+
+  .input-icon {
+    font-size: 18px;
+    color: var(--docly-on-surface-variant);
+  }
+}
+
+.form-actions-buttons {
+  width: 100%;
+  gap: 12px;
+
+  button {
+    flex: 1;
+    height: 54px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-cancel {
+    border: 1.5px solid var(--docly-outline);
+    background: var(--docly-surface);
+    color: var(--docly-on-surface);
+  }
+
+  .btn-primary-gradient {
+    border: none;
+    background: var(--docly-premium-gradient);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+
+    &:disabled {
+      background: var(--docly-outline-light);
+      color: var(--docly-outline);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+  }
+}
